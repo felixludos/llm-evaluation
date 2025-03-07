@@ -53,7 +53,8 @@ class BenchmarkBase(Hparamed, Describable, AbstractBenchmark):
 
 
 	def settings(self, system: AbstractSystem = None) -> JSONOBJ:
-		data = {'datetime': self._now.isoformat(), 'name': self.name,
+		data = {
+			# 'datetime': self._now.isoformat(), 'name': self.name,
 				'show-first': self._show_first, 'pause-after': self._pause_after}
 		if system is not None:
 			data.update(system.json())
