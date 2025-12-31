@@ -1,32 +1,25 @@
-from typing import List, Dict, Any, Tuple, Union, Mapping, Optional, Iterable, Iterator, Generator, Callable
+# Shared imports
+from typing import Any, Tuple, ContextManager, Generator, Callable, TypeVar, Sequence, Type, Union, Dict, List, Optional, Iterator, Iterable
+try:
+	from typing import Self
+except ImportError:
+	from typing_extensions import Self
 from pathlib import Path
-from omnibelt import load_json, save_json, load_csv, load_yaml, save_yaml, load_csv_rows, pformat, where_am_i
-import omnifig as fig
-from omniply import AbstractGadget#, Selection, Scope
-from omniply.apps.gaps import tool, Context, ToolKit, DictGadget, Table as TableBase
-from omniply.gems import Geologist, gem
-# from omniply.apps import DictGadget
-from omniply.core.abstract import AbstractMutable
-# from omniply.apps.staging import AbstractStaged, Staged, StagedGaggle, AbstractPlan
-from omniply import GadgetFailed
-# from omniply.apps.guides import Guru, MutableGuru, AbstractMogul, AbstractGuru
-# from omniply.apps.training import Frame
-from datetime import datetime, timedelta
-from humanize import naturalsize
-from functools import cached_property, lru_cache
-import requests, socket
+from omnibelt import JSONOBJ, JSONDATA, JSONABLE
+from omnibelt import where_am_i, colorize, unspecified_argument
+import random
+import json
+import html
+import yaml
+import requests
+import time
+from os import urandom
+import traceback
+import re
+from collections import Counter
+import textwrap
+from datetime import datetime, timezone
+from dateutil import tz
+import tqdm
 from tabulate import tabulate
-import json, csv, re, random, time, tqdm
-
-
-JSONABLE = Union[str, int, float, bool, None, dict[str, 'JSONABLE'], list['JSONABLE']]
-JSONOBJ = dict[str, JSONABLE]
-
-DESCRIBABLE = Union[JSONABLE, 'AbstractDescribable']
-DESCRIPTION = dict[str, DESCRIBABLE]
-
-
-
-
-
-
+import omnifig as fig
