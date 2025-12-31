@@ -134,7 +134,7 @@ class AbstractBenchmark:
 		raise NotImplementedError
 
 
-	def run(self, system: Optional[AbstractSystem] = None, **kwargs) -> Self:
+	def run(self, system: Optional[AbstractSystem] = None, **kwargs) -> 'Self':
 		raise NotImplementedError
 
 

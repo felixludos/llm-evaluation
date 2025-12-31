@@ -178,11 +178,11 @@ class ChatGPT(Endpoint, name='gpt'):
 
 
 @fig.component('azure')
-class AzureOpenAI(Endpoint, name='azure'):
+class AzureEndpoint(Endpoint, name='azure'):
     @fig.silent_config_args('api_key')
     def __init__(self, ident: str = None, api_key: str = '-', api_version: str = None, api_base: str = None, **kwargs):
         super().__init__(ident, **kwargs)
-        self.client = AzureOpenAI(
+        self.client = openai.AzureOpenAI(
             api_key=api_key,
             api_version=api_version,
             azure_endpoint=api_base,

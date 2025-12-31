@@ -1,4 +1,4 @@
-from typing import Union, Optional, Any, Self
+from typing import Union, Optional, Any
 from collections.abc import Mapping, Iterable
 from omnibelt import Class_Registry, pformat
 
@@ -29,7 +29,7 @@ class DescriptionRegistry(Class_Registry):
 		return f'{payload.__module__}:{payload.__name__}'
 
 
-	def register(self, cls: type[AbstractDescribable], name: Optional[str] = None) -> Self:
+	def register(self, cls: type[AbstractDescribable], name: Optional[str] = None) -> 'Self':
 		name = name or self._default_registration_name(cls)
 		self.new(name, cls)
 		return self
